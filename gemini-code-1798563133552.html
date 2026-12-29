@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#A44E40">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Москва для бабушек">
+<title>Зимние прогулки по Москве — 2–7 января 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Onest:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine:#A44E40;
+    --wine-dark:#8C4733;
+    --blue:#446C7D;
+    --olive:#4A5331;
+    --sand:#EEC98C;
+    --light-sand:#FDDFAD;
+    --cream:#FFEED2;
+    --paper:#FFF9EF;
+    --ink:#3B2F28;
+    --danger:#9E2A2B;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Onest','Segoe UI',Arial,sans-serif;
+    background:var(--light-sand);
+    color:var(--ink);
+    font-size:19px;
+    line-height:1.7;
+    overflow-x:hidden;
+    padding-bottom:84px;
+  }
+  h1,h2,h3,.head{font-family:'Oswald','Arial Narrow',sans-serif; letter-spacing:.01em;}
+  .script{font-family:'Caveat',cursive;}
+
+  /* Шапка */
+  header.top{background:var(--wine); color:#fff; position:sticky; top:0; z-index:50; box-shadow:0 2px 12px rgba(60,20,10,.18);}
+  header.top .bar{max-width:1060px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px;}
+  .logo{font-family:'Caveat',cursive; font-size:1.55rem; line-height:1;}
+  .logo span{display:block; font-family:'Onest',sans-serif; font-size:.6em; letter-spacing:.12em; text-transform:uppercase; opacity:.9;}
+  nav a{color:#fff; text-decoration:none; font-weight:600; font-size:.92em; margin-left:20px; border-bottom:2px solid transparent; padding-bottom:2px;}
+  nav a:hover{border-color:var(--sand);}
+
+  /* Герой */
+  .hero{position:relative; background:linear-gradient(180deg,#D7E5E9 0%, var(--light-sand) 92%); padding:54px 20px 0; text-align:center; overflow:hidden;}
+  .hero .date{font-family:'Oswald',sans-serif; color:var(--wine-dark); letter-spacing:.28em; text-transform:uppercase; font-size:1rem;}
+  .hero h1{font-family:'Oswald',sans-serif; color:var(--wine-dark); font-size:clamp(2.2rem,6vw,4rem); text-transform:uppercase; line-height:1.08; margin:10px auto 22px; max-width:900px;}
+  .hero .lead{max-width:650px; margin:0 auto 26px; color:var(--ink); font-size:1.05rem;}
+  .hero-btns{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:32px;}
+  .btn{font-family:'Oswald',sans-serif; font-size:1.05rem; letter-spacing:.03em; padding:14px 28px; border-radius:100px; border:none; cursor:pointer; font-weight:500; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:.15s; min-height:52px;}
+  .btn.terra{background:var(--wine); color:#fff;}
+  .btn.terra:hover{background:var(--wine-dark);}
+  .btn.olive{background:var(--olive); color:#fff;}
+  .btn.olive:hover{background:#3a4226;}
+  .btn.blue{background:var(--blue); color:#fff;}
+  .btn.blue:hover{background:#355664;}
+  .btn.danger{background:var(--danger); color:#fff;}
+  .btn.sand{background:var(--sand); color:#4A2E16;}
+  .btn.sand:hover{background:#E4B978;}
+  .btn.ghost{background:transparent; color:#F6F1E2; border:1.5px solid rgba(246,241,226,.6);}
+  .btn.stop{background:#7A2F1F; color:#fff;}
+
+  .hero-art{max-width:960px; margin:0 auto; border-radius:26px 26px 0 0; overflow:hidden; box-shadow:0 -8px 40px rgba(60,20,10,.15);}
+  .hero-art img{width:100%; display:block; object-fit:cover; aspect-ratio:16/8;}
+  .torn-down{display:block; width:100%; height:64px; margin-top:-63px; position:relative; z-index:2;}
+
+  .wrap{max-width:1060px; margin:0 auto; padding:0 20px;}
+  section{padding:50px 0;}
+  .kicker{font-family:'Oswald',sans-serif; color:var(--wine-dark); letter-spacing:.26em; text-transform:uppercase; font-size:.82rem; text-align:center; margin-bottom:8px;}
+  h2{font-family:'Oswald',sans-serif; color:var(--wine-dark); font-size:clamp(1.8rem,3.6vw,2.6rem); text-transform:uppercase; text-align:center; line-height:1.18; margin-bottom:14px;}
+  p.note{max-width:680px; margin:0 auto; text-align:center; color:#5d4b3d;}
+
+  /* SOS / Помощь */
+  .sos-card{background:#fff; border:3px solid var(--danger); border-radius:24px; padding:24px; margin:20px 0; box-shadow:0 8px 24px rgba(158,42,43,.1);}
+  .sos-card h3{color:var(--danger); font-size:1.45rem; text-transform:uppercase; margin-bottom:10px;}
+  .sos-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:14px;}
+
+  /* Аудиогид */
+  .audio{background:var(--olive); color:#F6F1E2; border-radius:26px; padding:32px; margin-top:20px; box-shadow:0 10px 28px rgba(40,50,20,.15);}
+  .audio h3{color:#fff; font-size:1.5rem; text-transform:uppercase; margin-bottom:8px;}
+  .audio-bar{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; align-items:end; margin-top:20px;}
+  .field label{display:block; font-size:.85em; opacity:.9; margin-bottom:6px;}
+  .audio select{width:100%; font-family:inherit; font-size:.98em; padding:12px 14px; border-radius:12px; border:1.5px solid rgba(246,241,226,.45); background:rgba(255,255,255,.14); color:#F6F1E2;}
+  .audio select option{color:#222;}
+  .audio-status{margin-top:14px; font-size:.92em; background:rgba(0,0,0,.18); padding:10px 14px; border-radius:12px; display:none;}
+  .audio-status.show{display:block;}
+  .perday{margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;}
+
+  /* Дни */
+  .day{background:var(--paper); border:2px solid var(--sand); border-radius:26px; overflow:hidden; margin:34px 0; box-shadow:0 10px 30px rgba(60,20,10,.08); transition:border-color .2s, box-shadow .2s;}
+  .day.speaking{border-color:var(--olive); box-shadow:0 0 0 4px rgba(74,83,49,.22);}
+  .day .pic{width:100%; aspect-ratio:16/7; object-fit:cover; display:block;}
+  .day .body{padding:28px 30px 32px;}
+  .day-tag{display:inline-flex; align-items:center; gap:8px; background:var(--olive); color:#fff; border-radius:100px; padding:6px 18px; font-family:'Oswald',sans-serif; font-size:.86em; letter-spacing:.08em; text-transform:uppercase;}
+  .day-tag.terra{background:var(--wine);}
+  .day h3{font-size:1.65rem; text-transform:uppercase; color:var(--wine-dark); margin:14px 0 4px;}
+  .day .meta{font-family:'Caveat',cursive; font-size:1.4rem; color:var(--blue); margin-bottom:12px;}
+  .route{background:var(--cream); border-radius:16px; padding:14px 18px; margin:14px 0; font-size:.98em;}
+  .metro{font-weight:700; color:var(--blue); border-bottom:2px solid var(--sand);}
+  .cost{color:var(--wine-dark); font-weight:700;}
+  .steps{margin:14px 0 12px 24px;}
+  .steps li{margin-bottom:12px;}
+  .steps li b{color:var(--wine-dark);}
+  .tip{border-left:4px solid var(--olive); background:#EFF2E2; padding:14px 18px; margin:16px 0; border-radius:0 14px 14px 0; font-size:.95em;}
+  .tip b{color:var(--olive);}
+
+  /* Билет */
+  .ticket{border:2px dashed var(--wine); border-radius:18px; padding:18px 22px; margin:18px 0; background:var(--cream);}
+  .ticket .t-title{font-family:'Caveat',cursive; font-size:1.6rem; color:var(--wine-dark);}
+  .ticket table{width:100%; margin-top:10px; border-collapse:collapse; font-size:.95em;}
+  .ticket td{padding:6px 8px 6px 0; vertical-align:top;}
+  .ticket .lbl{color:#7a6554; width:160px;}
+
+  /* Таблицы и чек-лист */
+  table.info{width:100%; border-collapse:collapse; background:#fff; border-radius:16px; overflow:hidden; font-size:.96em; margin:20px auto; max-width:940px;}
+  table.info th{background:var(--wine); color:#fff; text-align:left; padding:12px 16px; font-weight:600;}
+  table.info td{padding:12px 16px; border-bottom:1px solid var(--cream); vertical-align:top;}
+  table.info tr:last-child td{border-bottom:none;}
+
+  .grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:24px;}
+  .check{background:#fff; border:1.5px solid var(--sand); border-radius:18px; padding:16px 20px; display:flex; gap:10px; align-items:flex-start;}
+  .check b{color:var(--wine-dark);}
+  .check .mk{color:var(--olive); font-weight:700; font-size:1.2rem;}
+
+  footer{background:var(--wine); color:#F9E9DC; padding:48px 20px; text-align:center;}
+  footer .serif{font-family:'Caveat',cursive; color:#fff; font-size:2rem; margin-bottom:10px;}
+  footer small{display:block; margin-top:14px; font-size:.82em; opacity:.85;}
+
+  /* Нижняя панель быстрого доступа для телефона */
+  .mobile-bar{
+    position:fixed; bottom:0; left:0; right:0; z-index:90;
+    background:#fff; border-top:2px solid var(--sand);
+    display:grid; grid-template-columns:repeat(4,1fr);
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+    box-shadow:0 -4px 18px rgba(0,0,0,.12);
+  }
+  .mobile-bar button, .mobile-bar a{
+    background:none; border:none; font-family:inherit; font-size:.78rem; font-weight:600;
+    color:var(--ink); text-decoration:none; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:2px; padding:6px 4px; cursor:pointer; border-radius:10px;
+  }
+  .mobile-bar .ico{font-size:1.25rem; line-height:1;}
+  .mobile-bar .sos{color:var(--danger); font-weight:700;}
+  @media(min-width:900px){ .mobile-bar{display:none;} body{padding-bottom:0;} }
+
+  .burger{display:none;}
+  .mobile-nav{display:none;}
+  @media(max-width:700px){
+    nav{display:none;}
+    .burger{display:block; background:none; border:none; color:#fff; font-size:1.8rem; cursor:pointer; padding:6px 12px;}
+    .mobile-nav.open{display:block; background:var(--wine-dark); padding:6px 24px 18px;}
+    .mobile-nav a{display:block; color:#fff; text-decoration:none; font-weight:600; margin:12px 0; font-size:1.1rem;}
+    .day .body{padding:22px 18px 26px;}
+    .perday .btn, .sos-actions .btn{width:100%;}
+    table.info, .ticket table{display:block; overflow-x:auto;}
+    .audio{padding:22px 16px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="bar">
+    <div class="logo">Зимняя Москва<span>для наших бабушек</span></div>
+    <nav>
+      <a href="#audio">Аудиогид</a>
+      <a href="#help">Помощь</a>
+      <a href="#route">Маршрут</a>
+      <a href="#days">Дни</a>
+      <a href="#money">Бюджет</a>
+    </nav>
+    <button class="burger" onclick="toggleMenu()" aria-label="Меню">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#audio">Аудиогид</a>
+    <a href="#help">Если нужна помощь</a>
+    <a href="#route">Маршрут недели</a>
+    <a href="#days">Дни прогулок</a>
+    <a href="#money">Бюджет</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="date">2 — 7 января 2027</div>
+  <h1>Спокойные прогулки по зимней Москве</h1>
+  <p class="lead">Знакомая зелёная ветка метро без пересадок, один музей в день, тёплый обед и мюзикл «Принцесса цирка». Всё под рукой — и голос-помощник, и маршруты на карте.</p>
+  <div class="hero-btns">
+    <a class="btn terra" href="#days">Выбрать день</a>
+    <a class="btn olive" href="#audio">Настроить аудиогид</a>
+  </div>
+  <div class="hero-art"><img src="https://yaart-web-alice-images.s3.yandex.net/80efb5d203a111f2938c864bbeb67dfb:1" alt="Зимняя вечерняя Москва"></div>
+  <svg class="torn-down" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,70 L0,28 C120,10 200,44 320,30 C460,14 540,48 660,34 C780,20 880,52 1000,36 C1140,18 1260,50 1440,26 L1440,70 Z" fill="#FDDFAD"/></svg>
+</div>
+
+<div class="wrap">
+
+<!-- ===================== АУДИОГИД ===================== -->
+<section id="audio">
+  <div class="kicker">Аудиогид</div>
+  <h2>Пусть путеводитель рассказывает вслух</h2>
+  <p class="note">Выберите удобную скорость речи — она запомнится на этом телефоне автоматически.</p>
+  <div class="audio">
+    <h3>Настройки аудиогида</h3>
+    <div class="audio-bar">
+      <div class="field">
+        <label for="speedSel">Скорость речи</label>
+        <select id="speedSel" onchange="saveSpeed()">
+          <option value="0.75">Очень медленно (0.75×)</option>
+          <option value="0.85">Медленно (0.85×)</option>
+          <option value="1.0" selected>Обычно (1.0×)</option>
+          <option value="1.15">Чуть быстрее (1.15×)</option>
+          <option value="1.25">Быстро (1.25×)</option>
+        </select>
+      </div>
+    </div>
+    <div class="perday">
+      <button class="btn sand" onclick="audioPlayIntro()">▶ Слушать вступление</button>
+      <button class="btn ghost" onclick="audioPause()">❙❙ Пауза / далее</button>
+      <button class="btn stop" onclick="audioStop()">■ Стоп</button>
+    </div>
+    <div id="audioStatus" class="audio-status"></div>
+  </div>
+</section>
+
+<!-- ===================== ПОМОЩЬ / SOS ===================== -->
+<section id="help" style="padding-top:10px;">
+  <div class="sos-card">
+    <h3>Если стало холодно, устали или потерялись</h3>
+    <p>Зайдите в любое кафе, метро или магазин — там тепло. Обратно домой едем по <b>зелёной ветке метро до станции «Речной вокзал»</b>.</p>
+    <div class="sos-actions">
+      <a class="btn danger" href="tel:112">📞 Вызов 112</a>
+      <a class="btn blue" href="https://yandex.ru/maps/?rtext=~55.8548,37.4765&rtt=mt" target="_blank" rel="noopener">🏠 Маршрут до «Речного вокзала»</a>
+      <a class="btn olive" href="tel:+79990000000">👨‍👩‍👧 Позвонить родным</a>
+    </div>
+    <p style="font-size:.82em; color:#7a6554; margin-top:10px;">*Перед поездкой замените номер <code>+79990000000</code> в файле на свой настоящий номер.</p>
+  </div>
+</section>
+
+<!-- ===================== МАРШРУТ ===================== -->
+<section id="route">
+  <div class="kicker">Программа</div>
+  <h2>Один день — одно приключение</h2>
+  <table class="info">
+    <tr><th>Куда</th><th>Станция</th><th>Как ехать</th></tr>
+    <tr><td>Красная площадь, ГУМ, Зарядье, Исторический музей</td><td><span class="metro">Театральная</span></td><td>Зелёная ветка, без пересадок, ~30 мин</td></tr>
+    <tr><td>Третьяковская галерея</td><td><span class="metro">Новокузнецкая</span></td><td>Зелёная ветка, без пересадок, ~35 мин</td></tr>
+    <tr><td>Московский театр мюзикла (3 января)</td><td><span class="metro">Пушкинская</span></td><td>Та же зелёная ветка, 2 станции от Новокузнецкой</td></tr>
+    <tr><td>Музей «Коломенское»</td><td><span class="metro">Коломенская</span></td><td>Зелёная ветка, без пересадок, ~30 мин</td></tr>
+    <tr><td>Пушкинский музей, Храм Христа Спасителя</td><td><span class="metro">Библиотека им. Ленина</span></td><td>До Театральной, переход на красную ветку (1 станция)</td></tr>
+    <tr><td>Кремль, Оружейная палата</td><td><span class="metro">Библиотека им. Ленина</span></td><td>Там же; от Театральной — пешком по центру</td></tr>
+  </table>
+</section>
+
+</div>
+
+<!-- ===================== ДНИ ===================== -->
+<div class="wrap" id="days">
+
+<div class="day" id="day1">
+  <img class="pic" src="editing_result_2c0c9b6c03a511f28cf67ae975117e04_1.jpeg" alt="Три бабушки на зимней прогулке">
+  <div class="body">
+    <span class="day-tag">День 1 · 2 января, суббота</span>
+    <h3>Красная площадь, ГУМ и Зарядье</h3>
+    <div class="meta">Самый праздничный день недели</div>
+    <div class="route"><b>Дорога:</b> «Речной вокзал» → зелёная ветка, без пересадок (~30 мин) → <span class="metro">Театральная</span> → пешком 5–7 минут по Никольской до Красной площади.</div>
+    <div class="perday">
+      <button class="btn terra" onclick="audioPlay('day1')">▶ Слушать этот день</button>
+      <button class="btn stop" onclick="audioStop()">■ Стоп</button>
+      <a class="btn blue" href="https://yandex.ru/maps/?text=Красная+площадь+Москва" target="_blank" rel="noopener">📍 Открыть на карте</a>
+    </div>
+    <ol class="steps">
+      <li><b>Красная площадь и ёлка.</b> Новогодняя ярмарка с мандаринами и пряниками. <span class="cost">Ярмарка бесплатно; каток от 900 ₽.</span></li>
+      <li><b>ГУМ.</b> Обед в столовой № 57 или кафе «Фарфор». <span class="cost">Обед 600–1000 ₽.</span></li>
+      <li><b>Парк «Зарядье»</b> — 5–7 минут от ГУМа. Виды на Кремль и собор Василия Блаженного. <span class="cost">Бесплатно.</span></li>
+      <li><b>Погреться:</b> павильон «Медиацентр» или кафе в парке.</li>
+    </ol>
+    <div class="tip"><b>Важно:</b> в Зарядье есть тёплые туалеты и скамейки.</div>
+  </div>
+</div>
+
+<div class="day" id="day2">
+  <img class="pic" src="editing_result_2c1a653903a511f2bc603afa5227d862_1.jpeg" alt="Три бабушки в театре">
+  <div class="body">
+    <span class="day-tag terra">День 2 · 3 января, воскресенье</span>
+    <h3>Третьяковка утром — театр в 14:00</h3>
+    <div class="meta">«Принцесса цирка»: балкон, ряд 9, места 33, 34 и 35</div>
+    <div class="route"><b>Утро:</b> зелёная ветка → <span class="metro">Новокузнецкая</span> → 7–10 мин пешком.<br><b>После:</b> та же зелёная ветка, 2 станции → <span class="metro">Пушкинская</span> → Пушкинская площадь, 2.</div>
+    <div class="perday">
+      <button class="btn terra" onclick="audioPlay('day2')">▶ Слушать этот день</button>
+      <button class="btn stop" onclick="audioStop()">■ Стоп</button>
+      <a class="btn blue" href="https://yandex.ru/maps/?text=Московский+театр+мюзикла+Пушкинская+площадь+2" target="_blank" rel="noopener">📍 Театр на карте</a>
+    </div>
+    <ol class="steps">
+      <li><b>10:00–12:30 — Третьяковская галерея</b> (Лаврушинский пер., 10). <span class="cost">Билет 700 ₽, есть льготы.</span></li>
+      <li><b>12:45–13:15 — ранний обед</b> у галереи или на Пятницкой. Не затягивать — спектакль в 14:00!</li>
+      <li><b>13:15–13:45 — дорога в театр.</b> «Новокузнецкая» → «Пушкинская» (~12 мин).</li>
+      <li><b>14:00 — мюзикл «Принцесса цирка».</b> Идёт около 2 часов.</li>
+    </ol>
+    <div class="ticket">
+      <div class="t-title">🎟 Билеты уже куплены</div>
+      <table>
+        <tr><td class="lbl">Спектакль</td><td>«Принцесса цирка», Московский театр мюзикла</td></tr>
+        <tr><td class="lbl">Дата и время</td><td><b>3 января, начало в 14:00</b></td></tr>
+        <tr><td class="lbl">Места</td><td>Балкон, ряд 9, места 33, 34, 35</td></tr>
+        <tr><td class="lbl">Номера</td><td>4241554801, 4241554802, 4241554803</td></tr>
+        <tr><td class="lbl">Кассы театра</td><td><a href="tel:+74957846300">+7 (495) 784-63-00</a></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="day" id="day3">
+  <img class="pic" src="https://yaart-web-alice-images.s3.yandex.net/80e8321903a111f2a8217632344d320c:1" alt="Коломенское">
+  <div class="body">
+    <span class="day-tag">День 3 · 4 января, понедельник</span>
+    <h3>Коломенское — царская резиденция</h3>
+    <div class="meta">Парк открыт ежедневно, вход бесплатный</div>
+    <div class="route"><b>Дорога:</b> «Речной вокзал» → зелёная ветка → <span class="metro">Коломенская</span> → 10 мин пешком или автобус 2 мин.</div>
+    <div class="perday">
+      <button class="btn terra" onclick="audioPlay('day3')">▶ Слушать этот день</button>
+      <button class="btn stop" onclick="audioStop()">■ Стоп</button>
+      <a class="btn blue" href="https://yandex.ru/maps/?text=Музей-заповедник+Коломенское+Москва" target="_blank" rel="noopener">📍 Открыть на карте</a>
+    </div>
+    <ol class="steps">
+      <li><b>Церковь Вознесения</b> (1532) и <b>Дворец царя Алексея Михайловича</b> (снаружи сказочно красив).</li>
+      <li><b>Вознесенский и яблоневый сады</b> — тихие дорожки со скамейками.</li>
+      <li><b>Обед:</b> кафе на территории парка. <span class="cost">500–800 ₽.</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day" id="day4">
+  <img class="pic" src="editing_result_30a82c4303a511f2b9f06686387ed9a6_1.jpeg" alt="Три бабушки в Пушкинском музее">
+  <div class="body">
+    <span class="day-tag">День 4 · 5 января, вторник</span>
+    <h3>Пушкинский музей и Храм Христа Спасителя</h3>
+    <div class="meta">Идём к открытию — к 10:00</div>
+    <div class="route"><b>Дорога:</b> до <span class="metro">Театральной</span> → переход на <span class="metro">Охотный Ряд</span> → <span class="metro">Библиотека им. Ленина</span> → 10 мин пешком.</div>
+    <div class="perday">
+      <button class="btn terra" onclick="audioPlay('day4')">▶ Слушать этот день</button>
+      <button class="btn stop" onclick="audioStop()">■ Стоп</button>
+      <a class="btn blue" href="https://yandex.ru/maps/?text=ГМИИ+имени+Пушкина+Волхонка+12" target="_blank" rel="noopener">📍 Открыть на карте</a>
+    </div>
+    <ol class="steps">
+      <li><b>Пушкинский музей</b> (Волхонка, 12). <span class="cost">Билет от 500 ₽.</span></li>
+      <li><b>Храм Христа Спасителя</b> — 10 минут пешком, вход бесплатный. Возьмите платок или шарфик.</li>
+      <li><b>Прогулка:</b> Патриарший мост и Пречистенка. Обед в кафе по пути.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="day" id="day5">
+  <img class="pic" src="editing_result_30cda08703a511f2a1b92abf93b3c2ab_1.jpeg" alt="Три бабушки у Кремля">
+  <div class="body">
+    <span class="day-tag">День 5 · 6 января, среда</span>
+    <h3>Московский Кремль</h3>
+    <div class="meta">Именно сегодня: 7 января Кремль закрыт</div>
+    <div class="route"><b>Дорога:</b> до <span class="metro">Театральной</span> → <span class="metro">Охотный Ряд</span> → <span class="metro">Библиотека им. Ленина</span> → через Александровский сад.</div>
+    <div class="perday">
+      <button class="btn terra" onclick="audioPlay('day5')">▶ Слушать этот день</button>
+      <button class="btn stop" onclick="audioStop()">■ Стоп</button>
+      <a class="btn blue" href="https://yandex.ru/maps/?text=Кутафья+башня+Москва" target="_blank" rel="noopener">📍 Открыть на карте</a>
+    </div>
+    <ol class="steps">
+      <li><b>Александровский сад</b> и Могила Неизвестного Солдата.</li>
+      <li><b>Соборная площадь</b> (10:00–17:00). <span class="cost">1100 ₽, льготный 600 ₽.</span></li>
+      <li><b>Оружейная палата</b> (по желанию). <span class="cost">1400 ₽, льготный 800 ₽.</span></li>
+    </ol>
+    <div class="tip"><b>Возьмите с собой:</b> пенсионное удостоверение и тёплый шарф — на Соборной площади ветрено.</div>
+  </div>
+</div>
+
+<div class="day" id="day6">
+  <img class="pic" src="https://yaart-web-alice-images.s3.yandex.net/80efb5d203a111f2938c864bbeb67dfb:1" alt="Рождество">
+  <div class="body">
+    <span class="day-tag terra">День 6 · 7 января, четверг — Рождество</span>
+    <h3>Рождество на Красной площади</h3>
+    <div class="meta">Исторический музей открыт</div>
+    <div class="route"><b>Дорога:</b> «Речной вокзал» → зелёная ветка → <span class="metro">Театральная</span> → 5–7 мин пешком.</div>
+    <div class="perday">
+      <button class="btn terra" onclick="audioPlay('day6')">▶ Слушать этот день</button>
+      <button class="btn stop" onclick="audioStop()">■ Стоп</button>
+      <a class="btn blue" href="https://yandex.ru/maps/?text=Исторический+музей+Красная+площадь+1" target="_blank" rel="noopener">📍 Открыть на карте</a>
+    </div>
+    <ol class="steps">
+      <li><b>Рождественская Красная площадь</b> и огни Никольской улицы.</li>
+      <li><b>Исторический музей</b> (Красная площадь, 1). <span class="cost">Билет 800 ₽.</span></li>
+      <li><b>Обед:</b> кафе на Манежной, в ГУМе или «Му-Му». <span class="cost">500–900 ₽.</span></li>
+    </ol>
+  </div>
+</div>
+
+</div>
+
+<div class="wrap">
+<section id="money" style="background:var(--cream); border-radius:30px; margin-bottom:30px; padding:40px 20px;">
+  <div class="kicker">Бюджет</div>
+  <h2>Сколько выходит по деньгам</h2>
+  <table class="info">
+    <tr><th>День</th><th>Вход</th><th>Обед</th><th>Итого</th></tr>
+    <tr><td>2 января — Красная площадь</td><td>бесплатно</td><td>600–1000 ₽</td><td><span class="cost">600–1000 ₽</span></td></tr>
+    <tr><td>3 января — Третьяковка + театр</td><td>700 ₽ + билеты куплены</td><td>600–1000 ₽</td><td><span class="cost">1300–1700 ₽</span></td></tr>
+    <tr><td>4 января — Коломенское</td><td>бесплатно</td><td>500–800 ₽</td><td><span class="cost">500–800 ₽</span></td></tr>
+    <tr><td>5 января — Пушкинский</td><td>от 500 ₽</td><td>600–1000 ₽</td><td><span class="cost">1100–1500 ₽</span></td></tr>
+    <tr><td>6 января — Кремль</td><td>1100 / 600 ₽</td><td>600–1000 ₽</td><td><span class="cost">1200–1600 ₽</span></td></tr>
+    <tr><td>7 января — Исторический музей</td><td>800 ₽</td><td>500–900 ₽</td><td><span class="cost">1300–1700 ₽</span></td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="kicker">Перед выходом</div>
+  <h2>Что взять с собой</h2>
+  <div class="grid2">
+    <div class="check"><span class="mk">✓</span><span><b>Пенсионное удостоверение</b> — для льготных билетов.</span></div>
+    <div class="check"><span class="mk">✓</span><span><b>Карта «Тройка»</b> и немного наличных.</span></div>
+    <div class="check"><span class="mk">✓</span><span><b>Заряженный телефон</b> и наушники для аудиогида.</span></div>
+    <div class="check"><span class="mk">✓</span><span><b>Термос с чаем</b> и маленький перекус.</span></div>
+    <div class="check"><span class="mk">✓</span><span><b>Нескользящая тёплая обувь</b> и шарф.</span></div>
+    <div class="check"><span class="mk">✓</span><span><b>Билеты в театр</b> (3 января, 14:00).</span></div>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="serif">Тёплой и радостной зимы вам!</div>
+  Прогулки по Москве · 2–7 января 2027 года
+  <small>Экстренные телефоны в Москве: 112 и 103.</small>
+</footer>
+
+<!-- Плавающая панель на телефоне -->
+<div class="mobile-bar">
+  <a href="#days"><span class="ico">📅</span><span>Дни</span></a>
+  <a href="#audio"><span class="ico">🔊</span><span>Голос</span></a>
+  <button onclick="audioStop()"><span class="ico">■</span><span>Стоп</span></button>
+  <a class="sos" href="tel:112"><span class="ico">📞</span><span>112</span></a>
+</div>
+
+<script>
+const AUDIO_FILES = {
+  intro: '6b33e2b4a2a90f9341daccb7.mp3',
+  day1:  '6b33e3e0da1d1f9bc01f8043.mp3',
+  day2:  '6b33e3f27f015df93e59e03c.mp3',
+  day3:  '6b33e401b3fbd81796086a4b.mp3',
+  day4:  '6b33e410d96c2892245c586b.mp3',
+  day5:  '6b33e42144a4a46c23ce0d99.mp3',
+  day6:  '6b33e42aa3163e51574b1120.mp3'
+};
+
+const SPEED_KEY = 'moscow_audio_speed_v1';
+let currentRate = 1.0;
+let activeCard = null;
+const player = new Audio();
+
+function setStatus(text){
+  const el = document.getElementById('audioStatus');
+  if (!text){ el.classList.remove('show'); el.textContent = ''; return; }
+  el.textContent = text;
+  el.classList.add('show');
+}
+
+function loadSpeed(){
+  try{
+    const saved = parseFloat(localStorage.getItem(SPEED_KEY));
+    if (saved && !isNaN(saved)){
+      currentRate = saved;
+      document.getElementById('speedSel').value = String(saved);
+    }
+  }catch(e){}
+}
+
+function saveSpeed(){
+  const sel = document.getElementById('speedSel');
+  currentRate = parseFloat(sel.value) || 1.0;
+  player.playbackRate = currentRate;
+  try{ localStorage.setItem(SPEED_KEY, String(currentRate)); }catch(e){}
+}
+
+function playTrack(trackKey, label){
+  stopTrack();
+  const file = AUDIO_FILES[trackKey];
+  if (!file) return;
+
+  const card = document.getElementById(trackKey);
+  if (card){ card.classList.add('speaking'); activeCard = card; }
+
+  player.src = file;
+  player.playbackRate = currentRate;
+  player.play().then(() => {
+    setStatus('Сейчас играет: ' + label + ' (' + currentRate + '×)');
+  }).catch(() => {
+    setStatus('Не удалось включить файл ' + file + '. Проверьте, загружен ли он рядом с сайтом.');
+  });
+}
+
+function audioPlay(gid){
+  const el = document.getElementById(gid);
+  const title = el?.querySelector('h3')?.innerText || gid;
+  playTrack(gid, title);
+}
+function audioPlayIntro(){ playTrack('intro', 'Вступление'); }
+function audioStop(){ stopTrack(); }
+function audioPause(){ togglePause(); }
+
+function togglePause(){
+  if (!player.src) return;
+  if (player.paused){
+    player.play();
+    setStatus('Продолжаем воспроизведение…');
+  } else {
+    player.pause();
+    setStatus('Пауза.');
+  }
+}
+
+function stopTrack(){
+  player.pause();
+  player.currentTime = 0;
+  if (activeCard){ activeCard.classList.remove('speaking'); activeCard = null; }
+  setStatus('');
+}
+
+player.addEventListener('ended', () => {
+  if (activeCard){ activeCard.classList.remove('speaking'); activeCard = null; }
+  setStatus('Рассказ завершён.');
+});
+
+loadSpeed();
+
+function toggleMenu(){
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+document.querySelectorAll('#mobileNav a').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('mobileNav').classList.remove('open');
+}));
+</script>
+</body>
+</html>
